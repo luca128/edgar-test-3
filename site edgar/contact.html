@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Edgar Nicov — Contact">
+<title>Contact — Edgar Nicov</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=Source+Sans+3:wght@400;700&family=Nunito:wght@400;600&family=DM+Sans:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#000000;--bg2:#080808;--bg3:#0F0F0F;--border:rgba(255,255,255,0.07);--border-h:rgba(255,255,255,0.15);--text:#EEEAE0;--muted:#6E7585;--accent:#B8BCC8;--accent2:#D4D8E4}
+html{scroll-behavior:smooth}
+body{background:#000;color:var(--text);font-family:"Outfit",sans-serif;font-weight:300;line-height:1.7;font-size:16px;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;background:rgba(0,0,0,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;color:var(--text);text-decoration:none;letter-spacing:0.04em;font-style:italic}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:rgba(238,234,224,0.5);text-decoration:none;font-size:0.75rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;font-family:"Outfit",sans-serif}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{background:transparent;border:1px solid rgba(255,255,255,0.25);color:var(--text);padding:0.5rem 1.3rem;font-size:0.75rem;cursor:pointer;transition:all 0.25s;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;font-family:"Outfit",sans-serif}
+.nav-cta:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.4)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-hamburger span{width:22px;height:1.5px;background:var(--text);display:block;transition:all 0.3s}
+.btn-primary{background:var(--text);color:#000;padding:0.875rem 2.25rem;font-size:0.8rem;font-weight:500;border:none;cursor:pointer;text-decoration:none;transition:all 0.25s;display:inline-block;letter-spacing:0.06em;text-transform:uppercase;font-family:"Outfit",sans-serif}
+.btn-primary:hover{background:var(--accent2);color:#000}
+.btn-ghost{color:rgba(238,234,224,0.6);padding:0.875rem 2.25rem;font-size:0.8rem;text-decoration:none;border:1px solid rgba(255,255,255,0.15);transition:all 0.25s;display:inline-block;letter-spacing:0.06em;text-transform:uppercase;font-family:"Outfit",sans-serif}
+.btn-ghost:hover{color:var(--text);border-color:rgba(255,255,255,0.3)}
+.section-tag-c{font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:block;font-family:"Outfit",sans-serif;font-weight:400}
+.section-title{font-family:"Cormorant Garamond",serif;font-size:clamp(2.2rem,4.5vw,3.5rem);font-weight:600;line-height:1.1;margin-bottom:0.75rem}
+.section-title em{color:var(--accent);font-style:italic}
+.section-sub{color:var(--muted);font-size:0.875rem;font-family:"Outfit",sans-serif;font-weight:300}
+footer{padding:1.5rem 4rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.8);position:relative;z-index:2}
+.footer-credit{display:flex;align-items:center;gap:0.6rem;font-size:0.72rem;letter-spacing:0.08em;color:var(--muted);font-family:"Outfit",sans-serif}
+.footer-credit a{display:flex;align-items:center;gap:0.4rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.footer-credit a:hover{color:var(--text)}
+.footer-credit svg{width:14px;height:14px}
+@media(max-width:768px){
+  nav{padding:1rem 1.25rem}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  footer{padding:1.25rem 1rem}
+}
+
+.contact-wrap{max-width:1200px;margin:0 auto;padding:8rem 4rem 5rem;position:relative;z-index:1}
+.section-header{text-align:center;margin-bottom:3rem}
+.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3.5rem}
+.contact-card{background:rgba(15,15,15,0.85);backdrop-filter:blur(8px);border:1px solid var(--border);padding:5rem 3rem;text-align:center;transition:border-color 0.3s}
+.contact-card:hover{border-color:rgba(184,188,200,0.25)}
+.contact-card-icon{width:88px;height:88px;border:1px solid rgba(184,188,200,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 2.5rem;color:var(--text);transition:all 0.3s}
+.contact-card:hover .contact-card-icon{border-color:rgba(184,188,200,0.4)}
+.contact-card-icon svg{width:32px;height:32px;stroke-width:1.3}
+.contact-card h3{font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:600;font-style:italic;margin-bottom:1.25rem;color:var(--text)}
+.contact-card p,.contact-card a{color:var(--muted);font-size:1rem;font-weight:300;line-height:1.85;text-decoration:none;display:block;transition:color 0.2s}
+.contact-card a:hover{color:var(--accent)}
+@media(max-width:768px){.contact-wrap{padding:5rem 1.25rem 3rem}.contact-cards{grid-template-columns:1fr}.contact-card{padding:3rem 2rem}.contact-card h3{font-size:1.6rem}}
+
+@media(max-width:768px){
+  .contact-wrap{padding:5rem 1.25rem 3rem!important}
+  .section-title{font-size:2rem!important}
+  .contact-cards{grid-template-columns:1fr!important;gap:1rem!important}
+  .contact-card{padding:3rem 1.75rem!important}
+  .contact-card h3{font-size:1.6rem!important}
+  .contact-card p,.contact-card a{font-size:0.9rem!important}
+  .contact-card-icon{width:70px!important;height:70px!important;margin-bottom:1.75rem!important}
+}
+
+/* ══ MOBILE GLOBAL ══ */
+@media(max-width:768px){
+  body{font-size:15px}
+  nav{padding:0.9rem 1.25rem}
+  .nav-links{display:none}
+  .nav-logo{font-size:1.1rem}
+  .nav-cta{display:none}
+  .nav-hamburger{display:flex!important}
+  footer{padding:1.25rem 1rem;text-align:center}
+}
+
+@media(max-width:768px){
+  .nav-logo::before{content:"← ";font-family:"Outfit",sans-serif;font-size:0.75rem;font-style:normal;font-weight:400;opacity:0.5;letter-spacing:0.05em}
+  .nav-logo{font-size:1rem;opacity:0.9}
+}
+
+/* NAV MOBILE */
+.nav-right{display:flex;align-items:center;gap:1rem}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.hamburger span{width:22px;height:1.5px;background:var(--text);display:block;transition:all 0.3s}
+#mob-menu{display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#000;z-index:500;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mob-close{position:absolute;top:1.25rem;right:1.5rem;cursor:pointer;color:var(--text);font-size:2rem;line-height:1}
+#mob-menu a{font-family:"Cormorant Garamond",serif;font-size:2.2rem;font-weight:600;color:var(--text);text-decoration:none;font-style:italic}
+.mob-cta{font-family:"Outfit",sans-serif!important;font-style:normal!important;font-size:0.85rem!important;background:var(--text)!important;color:#000!important;padding:0.875rem 2.5rem!important;margin-top:0.5rem}
+@media(max-width:768px){
+  .nav-links{display:none!important}
+  .nav-cta{display:none!important}
+  .hamburger{display:flex!important}
+}
+@media(min-width:769px){
+  .hamburger{display:none!important}
+  #mob-menu{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars-bg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas>
+<script>
+(function(){
+const c=document.getElementById("stars-bg");
+const x=c.getContext("2d");
+let W,H,st=[],ss=[];
+function rsz(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+rsz();window.addEventListener("resize",rsz);
+for(let i=0;i<280;i++)st.push({x:Math.random(),y:Math.random(),r:Math.random()*1+0.1,a:Math.random()*0.7+0.1,tw:Math.random()*Math.PI*2,sp:Math.random()*0.003+0.001});
+class S{constructor(){this.reset()}reset(){this.x=Math.random()*W*0.7;this.y=Math.random()*H*0.5;this.spd=Math.random()*8+4;this.ang=Math.PI/4+(Math.random()-0.5)*0.3;this.vx=Math.cos(this.ang)*this.spd;this.vy=Math.sin(this.ang)*this.spd;this.life=0;this.max=Math.random()*40+30;this.w=Math.random()*1.2+0.5;this.col=["rgba(184,188,200,","rgba(255,255,255,","rgba(212,216,228,"][Math.floor(Math.random()*3)];this.tr=[]}upd(){this.tr.push({x:this.x,y:this.y});if(this.tr.length>25)this.tr.shift();this.x+=this.vx;this.y+=this.vy;this.life++}drw(){if(this.tr.length<2)return;const p=this.life/this.max;const a=p<0.25?p/0.25:p>0.75?(1-p)/0.25:1;x.save();for(let i=1;i<this.tr.length;i++){const t=i/this.tr.length;x.beginPath();x.moveTo(this.tr[i-1].x,this.tr[i-1].y);x.lineTo(this.tr[i].x,this.tr[i].y);x.strokeStyle=this.col+(t*a*0.85)+")";x.lineWidth=this.w*t;x.stroke()}x.restore()}dead(){return this.life>=this.max||this.x>W+50||this.y>H+50}}
+let nt=0;
+[600,1300,2100,2900].forEach(d=>setTimeout(()=>ss.push(new S()),d));
+function anim(t){requestAnimationFrame(anim);x.clearRect(0,0,W,H);x.fillStyle="#000";x.fillRect(0,0,W,H);st.forEach(s=>{s.tw+=s.sp*2;const tw=Math.sin(s.tw)*0.3+0.7;x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);x.fillStyle="rgba(255,255,255,"+(s.a*tw)+")";x.fill()});if(t>nt){ss.push(new S());if(Math.random()>0.5)ss.push(new S());nt=t+Math.random()*1000+500}ss=ss.filter(s=>{s.upd();s.drw();return!s.dead()})}
+requestAnimationFrame(anim);
+})();
+</script>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo" title="Înapoi la pagina principală">Edgar Nicov</a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="despre.html">Despre</a></li><li><a href="servicii.html">Servicii</a></li><li><a href="portofoliu.html">Portofoliu</a></li><li><a href="contact.html"class="active">Contact</a></li></ul>
+  <div class="nav-right">
+    <a href="mailto:nicovedgar@gmail.com?subject=Colaborare%20—%20Proiect%20nou" class="nav-cta">Hai să vorbim</a>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div id="mob-menu">
+  <div class="mob-close" onclick="toggleMenu()">✕</div>
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="despre.html" onclick="toggleMenu()">Despre</a>
+  <a href="servicii.html" onclick="toggleMenu()">Servicii</a>
+  <a href="portofoliu.html" onclick="toggleMenu()">Portofoliu</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="mailto:nicovedgar@gmail.com?subject=Colaborare" class="mob-cta">Hai să vorbim</a>
+</div>
+
+<div class="contact-wrap">
+  <div class="section-header">
+    <span class="section-tag-c">Contact</span>
+    <h2 class="section-title">Înainte să <em>mă contactezi</em></h2>
+    <p class="section-sub" style="margin:0 auto">Lucrez cu companii și antreprenori care vor rezultate concrete.</p>
+  </div>
+  <div class="contact-cards">
+    <div class="contact-card"><div class="contact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Unde mă găsești?</h3><p>Activez în principal din București și Otopeni. Disponibil on-site pentru proiecte M&A și Exit Strategy.</p></div>
+    <div class="contact-card"><div class="contact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><h3>Scrie-mi un email</h3><a href="mailto:nicovedgar@gmail.com">nicovedgar@gmail.com</a><a href="https://www.linkedin.com/in/edgar-nicov-337a97112/" target="_blank" rel="noopener noreferrer">LinkedIn →</a></div>
+    <div class="contact-card"><div class="contact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Când sunt disponibil?</h3><p>Luni — Vineri: 9:30 — 18:00<br>Proiecte urgente: la cerere</p></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-credit">Designed & built by
+    <a href="https://www.instagram.com/velichi.luca" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @velichi.luca
+    </a>
+  </div>
+</footer>
+
+
+<script>
+// Show hamburger only on mobile
+function checkMobile(){
+  const h=document.getElementById('hamburger');
+  if(h) h.style.display=window.innerWidth<=768?'flex':'none';
+}
+checkMobile();
+window.addEventListener('resize',checkMobile);
+
+function toggleMenu(){
+  const m=document.getElementById('mobile-menu');
+  const open=m.style.display==='flex';
+  m.style.display=open?'none':'flex';
+  document.body.style.overflow=open?'':'hidden';
+}
+</script>
+<script>
+function toggleMenu(){
+  const m=document.getElementById('mob-menu');
+  const open=m.style.display==='flex';
+  m.style.display=open?'none':'flex';
+  document.body.style.overflow=open?'':'hidden';
+}
+</script>
+</body>
+</html>

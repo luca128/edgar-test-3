@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Edgar Nicov — Token Optimization. Maximizarea eficienței interacțiunilor cu LLM-uri (Claude, ChatGPT, Gemini). Reducerea costurilor AP">
+<title>Costuri AI reduse. Output mai bun. — Edgar Nicov</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#000000;--bg2:#080808;--bg3:#0F0F0F;--border:rgba(255,255,255,0.07);--border-h:rgba(255,255,255,0.15);--text:#EEEAE0;--muted:#6E7585;--accent:#B8BCC8;--accent2:#D4D8E4}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Outfit",sans-serif;font-weight:300;line-height:1.7;font-size:16px;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;background:rgba(0,0,0,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;color:var(--text);text-decoration:none;letter-spacing:0.04em;font-style:italic}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:rgba(238,234,224,0.5);text-decoration:none;font-size:0.75rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;font-family:"Outfit",sans-serif}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:transparent;border:1px solid rgba(255,255,255,0.25);color:var(--text);padding:0.5rem 1.3rem;font-size:0.75rem;cursor:pointer;transition:all 0.25s;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;font-family:"Outfit",sans-serif}
+.nav-cta:hover{background:rgba(255,255,255,0.06)}
+.service-hero{padding:10rem 4rem 6rem;max-width:900px;margin:0 auto;text-align:center}
+.service-tag{font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;display:block;font-family:"Outfit",sans-serif}
+.service-hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:600;line-height:1.05;letter-spacing:-0.01em;margin-bottom:1.5rem}
+.service-hero h1 em{font-style:italic;color:var(--accent)}
+.service-hero-sub{font-size:1.1rem;color:var(--muted);line-height:1.85;max-width:620px;margin:0 auto 3rem}
+.btn-cta{background:var(--text);color:#000;padding:0.9rem 2.5rem;font-size:0.8rem;font-weight:500;border:none;cursor:pointer;text-decoration:none;transition:all 0.25s;display:inline-block;letter-spacing:0.06em;text-transform:uppercase;font-family:"Outfit",sans-serif}
+.btn-cta:hover{background:var(--accent2)}
+.btn-back{display:inline-flex;align-items:center;gap:0.5rem;color:var(--muted);text-decoration:none;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;font-family:"Outfit",sans-serif;margin-bottom:2rem;transition:color 0.2s}
+.btn-back:hover{color:var(--text)}
+.btn-back svg{width:14px;height:14px;stroke-width:1.5}
+.content-section{padding:5rem 4rem;max-width:1100px;margin:0 auto}
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-bottom:5rem}
+.content-grid.reverse{direction:rtl}.content-grid.reverse>*{direction:ltr}
+.content-block h2{font-family:"Cormorant Garamond",serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:600;line-height:1.15;margin-bottom:1.25rem}
+.content-block h2 em{font-style:italic;color:var(--accent)}
+.content-block p{color:var(--muted);font-size:0.925rem;line-height:1.9;margin-bottom:1rem}
+.visual-box{background:var(--bg3);border:1px solid var(--border);padding:3rem;display:flex;flex-direction:column;gap:1.5rem}
+.visual-box-title{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-family:"Outfit",sans-serif}
+.visual-list{list-style:none;display:flex;flex-direction:column;gap:0.75rem}
+.visual-list li{display:flex;align-items:center;gap:0.75rem;font-size:0.875rem;color:var(--muted)}
+.visual-list li::before{content:"›";color:var(--accent);font-size:1.1rem;flex-shrink:0}
+
+
+
+
+.process-section{padding:0 4rem 5rem;max-width:1100px;margin:0 auto}
+.process-title{font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:600;margin-bottom:3rem;text-align:center}
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border)}
+.step{background:var(--bg2);padding:2rem 1.75rem}
+.step-num{font-family:"Cormorant Garamond",serif;font-size:2.5rem;font-weight:600;color:var(--border-h);line-height:1;margin-bottom:1rem;opacity:0.3}
+.step h3{font-family:"Cormorant Garamond",serif;font-size:1.1rem;font-weight:600;margin-bottom:0.75rem}
+.step p{font-size:0.825rem;color:var(--muted);line-height:1.75}
+.cta-section{padding:5rem 4rem;text-align:center;background:var(--bg2);border-top:1px solid var(--border)}
+.cta-section h2{font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,4vw,3rem);font-weight:600;margin-bottom:1rem}
+.cta-section h2 em{font-style:italic;color:var(--accent)}
+.cta-section p{color:var(--muted);font-size:0.925rem;max-width:480px;margin:0 auto 2.5rem}
+footer{padding:1.5rem 4rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.footer-credit{display:flex;align-items:center;gap:0.6rem;font-size:0.72rem;letter-spacing:0.08em;color:var(--muted);font-family:"Outfit",sans-serif}
+.footer-credit a{display:flex;align-items:center;gap:0.4rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.footer-credit a:hover{color:var(--text)}
+.footer-credit svg{width:14px;height:14px}
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}.nav-links{display:none}
+  .service-hero{padding:8rem 1.5rem 4rem}
+  .content-section,.process-section{padding:3rem 1.5rem}
+  .content-grid{grid-template-columns:1fr;gap:2rem}
+  .content-grid.reverse{direction:ltr}
+  
+  .cta-section{padding:4rem 1.5rem}
+  footer{padding:1.5rem}
+}
+
+@media(max-width:768px){
+  .service-hero{padding:7rem 1.25rem 3rem!important}
+  .service-hero h1{font-size:clamp(2rem,8vw,3rem)!important}
+  .service-hero-sub{font-size:0.9rem!important}
+  .btn-cta{width:100%;text-align:center;display:block}
+  .content-section{padding:3rem 1.25rem!important}
+  .content-grid{grid-template-columns:1fr!important;gap:2rem!important}
+  .content-grid.reverse{direction:ltr!important}
+  .process-section{padding:0 1.25rem 3rem!important}
+  .process-steps{grid-template-columns:1fr!important}
+  .cta-section{padding:3rem 1.25rem!important}
+  .cta-section h2{font-size:1.8rem!important}
+  .visual-box{padding:1.5rem!important}
+}
+
+/* ══ MOBILE GLOBAL ══ */
+@media(max-width:768px){
+  body{font-size:15px}
+  nav{padding:0.9rem 1.25rem}
+  .nav-links{display:none}
+  .nav-logo{font-size:1.1rem}
+  .nav-cta{display:none}
+  .nav-hamburger{display:flex!important}
+  footer{padding:1.25rem 1rem;text-align:center}
+}
+
+@media(max-width:768px){
+  .nav-logo::before{content:"← ";font-family:"Outfit",sans-serif;font-size:0.75rem;font-style:normal;font-weight:400;opacity:0.5;letter-spacing:0.05em}
+  .nav-logo{font-size:1rem;opacity:0.9}
+}
+
+/* NAV MOBILE */
+.nav-right{display:flex;align-items:center;gap:1rem}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.hamburger span{width:22px;height:1.5px;background:var(--text);display:block;transition:all 0.3s}
+#mob-menu{display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#000;z-index:500;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mob-close{position:absolute;top:1.25rem;right:1.5rem;cursor:pointer;color:var(--text);font-size:2rem;line-height:1}
+#mob-menu a{font-family:"Cormorant Garamond",serif;font-size:2.2rem;font-weight:600;color:var(--text);text-decoration:none;font-style:italic}
+.mob-cta{font-family:"Outfit",sans-serif!important;font-style:normal!important;font-size:0.85rem!important;background:var(--text)!important;color:#000!important;padding:0.875rem 2.5rem!important;margin-top:0.5rem}
+@media(max-width:768px){
+  .nav-links{display:none!important}
+  .nav-cta{display:none!important}
+  .hamburger{display:flex!important}
+}
+@media(min-width:769px){
+  .hamburger{display:none!important}
+  #mob-menu{display:none!important}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo" title="Înapoi la pagina principală">Edgar Nicov</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#despre">Despre</a></li>
+    <li><a href="index.html#servicii">Servicii</a></li>
+    <li><a href="index.html#portofoliu">Portofoliu</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="mailto:nicovedgar@gmail.com?subject=Colaborare%20—%20Proiect%20nou" class="nav-cta">Hai să vorbim</a>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div id="mob-menu">
+  <div class="mob-close" onclick="toggleMenu()">✕</div>
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="despre.html" onclick="toggleMenu()">Despre</a>
+  <a href="servicii.html" onclick="toggleMenu()">Servicii</a>
+  <a href="portofoliu.html" onclick="toggleMenu()">Portofoliu</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="mailto:nicovedgar@gmail.com?subject=Colaborare" class="mob-cta">Hai să vorbim</a>
+</div>
+<section class="service-hero">
+  <a href="index.html#servicii" class="btn-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 12H5M12 5l-7 7 7 7"/></svg> Înapoi la servicii</a>
+  <span class="service-tag">Token Optimization</span>
+  <h1>Costuri AI reduse. <em>Output mai bun.</em></h1>
+  <p class="service-hero-sub">Maximizarea eficienței interacțiunilor cu LLM-uri (Claude, ChatGPT, Gemini). Reducerea costurilor API cu până la 60% fără să sacrifici calitatea rezultatelor.</p>
+  <a href="mailto:nicovedgar@gmail.com?subject=Token Optimization%20—%20Proiect%20nou" class="btn-cta">Discutăm proiectul tău →</a>
+</section>
+
+<div class="content-section">
+  <div class="content-grid">
+    <div class="content-block">
+      <h2>Era AI aduce <em>costuri noi.</em></h2>
+      <p>Companiile care integrează LLM-uri fără o strategie de optimizare ajung să plătească de 3-5x mai mult decât ar trebui. Structurarea corectă a prompt-urilor, compresia contextului și caching-ul semantic pot transforma radical ecuația financiară a unui produs AI.</p>
+      <p>Pe măsură ce AI-ul devine parte din infrastructura business-ului tău, costurile pot scăpa rapid de sub control. Optimizarea token-urilor nu este un detaliu tehnic — este diferența dintre un proiect AI profitabil și unul care arde bugetul.</p>
+    </div>
+    <div class="visual-box">
+      <div class="visual-box-title">Ce include</div>
+      <ul class="visual-list"><li>Audit complet al prompt-urilor existente</li><li>Restructurare și compresie context</li><li>Implementare semantic caching</li><li>Optimizare pentru AEO & GEO</li><li>Strategii de reducere costuri API</li><li>Fine-tuning vs prompting — decizie informată</li><li>Documentație și training echipă</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="process-section">
+  <h2 class="process-title">Cum funcționează</h2>
+  <div class="process-steps"><div class="step"><div class="step-num">01</div><h3>Analiză utilizare</h3><p>Mapez toate interacțiunile cu LLM-urile și calculez costul real pe operațiune.</p></div><div class="step"><div class="step-num">02</div><h3>Identificare oportunități</h3><p>Găsesc unde se risipesc token-ii și ce poate fi comprimat fără pierdere de calitate.</p></div><div class="step"><div class="step-num">03</div><h3>Optimizare & implementare</h3><p>Rescriu prompt-urile, implementez caching și restructurez pipeline-ul de date.</p></div><div class="step"><div class="step-num">04</div><h3>Măsurare rezultate</h3><p>Compar costurile înainte și după, cu rapoarte clare și cifre reale.</p></div></div>
+</div>
+
+<div class="cta-section">
+  <h2>Vrei să reduci <em>costurile AI?</em></h2>
+  <p>Fiecare zi fără o infrastructură optimizată înseamnă bani lăsați pe masă. Hai să schimbăm asta.</p>
+  <a href="mailto:nicovedgar@gmail.com?subject=Token Optimization%20—%20Proiect%20nou" class="btn-cta">Contactează-mă acum →</a>
+</div>
+
+<footer>
+  <div class="footer-credit">
+    Designed & built by
+    <a href="https://www.instagram.com/velichi.luca" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @velichi.luca
+    </a>
+  </div>
+</footer>
+<script>
+// Show hamburger only on mobile
+function checkMobile(){
+  const h=document.getElementById('hamburger');
+  if(h) h.style.display=window.innerWidth<=768?'flex':'none';
+}
+checkMobile();
+window.addEventListener('resize',checkMobile);
+
+function toggleMenu(){
+  const m=document.getElementById('mobile-menu');
+  const open=m.style.display==='flex';
+  m.style.display=open?'none':'flex';
+  document.body.style.overflow=open?'':'hidden';
+}
+</script>
+<script>
+function toggleMenu(){
+  const m=document.getElementById('mob-menu');
+  const open=m.style.display==='flex';
+  m.style.display=open?'none':'flex';
+  document.body.style.overflow=open?'':'hidden';
+}
+</script>
+</body>
+</html>

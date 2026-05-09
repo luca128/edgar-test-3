@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Edgar Nicov — Servicii digitale">
+<title>Servicii — Edgar Nicov</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=Source+Sans+3:wght@400;700&family=Nunito:wght@400;600&family=DM+Sans:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#000000;--bg2:#080808;--bg3:#0F0F0F;--border:rgba(255,255,255,0.07);--border-h:rgba(255,255,255,0.15);--text:#EEEAE0;--muted:#6E7585;--accent:#B8BCC8;--accent2:#D4D8E4}
+html{scroll-behavior:smooth}
+body{background:#000;color:var(--text);font-family:"Outfit",sans-serif;font-weight:300;line-height:1.7;font-size:16px;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;background:rgba(0,0,0,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;color:var(--text);text-decoration:none;letter-spacing:0.04em;font-style:italic}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:rgba(238,234,224,0.5);text-decoration:none;font-size:0.75rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;font-family:"Outfit",sans-serif}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{background:transparent;border:1px solid rgba(255,255,255,0.25);color:var(--text);padding:0.5rem 1.3rem;font-size:0.75rem;cursor:pointer;transition:all 0.25s;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;font-family:"Outfit",sans-serif}
+.nav-cta:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.4)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-hamburger span{width:22px;height:1.5px;background:var(--text);display:block;transition:all 0.3s}
+.btn-primary{background:var(--text);color:#000;padding:0.875rem 2.25rem;font-size:0.8rem;font-weight:500;border:none;cursor:pointer;text-decoration:none;transition:all 0.25s;display:inline-block;letter-spacing:0.06em;text-transform:uppercase;font-family:"Outfit",sans-serif}
+.btn-primary:hover{background:var(--accent2);color:#000}
+.btn-ghost{color:rgba(238,234,224,0.6);padding:0.875rem 2.25rem;font-size:0.8rem;text-decoration:none;border:1px solid rgba(255,255,255,0.15);transition:all 0.25s;display:inline-block;letter-spacing:0.06em;text-transform:uppercase;font-family:"Outfit",sans-serif}
+.btn-ghost:hover{color:var(--text);border-color:rgba(255,255,255,0.3)}
+.section-tag-c{font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:block;font-family:"Outfit",sans-serif;font-weight:400}
+.section-title{font-family:"Cormorant Garamond",serif;font-size:clamp(2.2rem,4.5vw,3.5rem);font-weight:600;line-height:1.1;margin-bottom:0.75rem}
+.section-title em{color:var(--accent);font-style:italic}
+.section-sub{color:var(--muted);font-size:0.875rem;font-family:"Outfit",sans-serif;font-weight:300}
+footer{padding:1.5rem 4rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.8);position:relative;z-index:2}
+.footer-credit{display:flex;align-items:center;gap:0.6rem;font-size:0.72rem;letter-spacing:0.08em;color:var(--muted);font-family:"Outfit",sans-serif}
+.footer-credit a{display:flex;align-items:center;gap:0.4rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.footer-credit a:hover{color:var(--text)}
+.footer-credit svg{width:14px;height:14px}
+@media(max-width:768px){
+  nav{padding:1rem 1.25rem}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  footer{padding:1.25rem 1rem}
+}
+
+.servicii-wrap{max-width:1200px;margin:0 auto;padding:8rem 4rem 5rem;position:relative;z-index:1}
+.section-header{text-align:center;margin-bottom:3rem}
+.services-tabs{display:flex;justify-content:center;border-bottom:1px solid rgba(255,255,255,0.1);position:relative;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px)}
+.service-tab{display:flex;flex-direction:column;align-items:center;gap:0.9rem;padding:1.75rem 2rem;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.25s;min-width:115px;position:relative}
+.service-tab.active{border-bottom-color:var(--accent)}
+.service-tab:hover .tab-label{color:rgba(238,234,224,0.9)}
+.service-tab.active .tab-label{color:var(--accent)}
+.tab-icon{width:60px;height:60px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all 0.3s;border-radius:4px}
+.tab-icon svg{width:32px;height:32px;stroke-width:1.2}
+.service-tab:hover .tab-icon,.service-tab.active .tab-icon{color:var(--accent)}
+.service-tab.active .tab-icon{background:rgba(184,188,200,0.08)}
+.tab-label{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-align:center;line-height:1.45;transition:color 0.25s;font-family:"Outfit",sans-serif}
+/* PULSE animation on inactive tabs to hint clickability */
+.service-tab:not(.active){animation:none}
+.pulse-hint{animation:tabHint 1.5s ease-in-out infinite}
+@keyframes tabHint{0%,100%{transform:translateY(0);opacity:0.6}50%{transform:translateY(-3px);opacity:1}}
+.auto-indicator{display:flex;align-items:center;justify-content:center;gap:0.75rem;margin-top:1.25rem;margin-bottom:0.5rem}
+.auto-dot{width:6px;height:6px;border-radius:50%;background:rgba(184,188,200,0.25);transition:all 0.3s;cursor:pointer}
+.auto-dot.active{background:var(--accent);transform:scale(1.3)}
+.auto-hint{font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);font-family:"Outfit",sans-serif;text-align:center;margin-bottom:0.5rem}
+.service-content{display:none;padding:3.5rem;background:rgba(15,15,15,0.85);backdrop-filter:blur(10px);border:1px solid var(--border);border-top:none;animation:svcFade 0.4s ease}
+.service-content.active{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start}
+@keyframes svcFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sc-left h3{font-family:"Cormorant Garamond",serif;font-size:1.9rem;font-weight:600;margin-bottom:1.25rem;line-height:1.15}
+.sc-left p{color:var(--muted);font-size:0.9rem;line-height:1.9;font-weight:300}
+.sc-right{background:rgba(8,8,8,0.8);border:1px solid var(--border);padding:2rem}
+.sc-right-title{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem}
+.focus-list{list-style:none;display:flex;flex-direction:column;gap:0.75rem}
+.focus-list li{display:flex;align-items:center;gap:0.65rem;font-size:0.85rem;color:var(--muted);font-weight:300}
+.focus-list li::before{content:"›";color:var(--accent);font-size:1.1rem;flex-shrink:0}
+.sc-page-btn{display:inline-block;margin-top:1.75rem;background:transparent;color:var(--text);padding:0.7rem 1.75rem;font-size:0.75rem;font-weight:400;text-decoration:none;transition:all 0.25s;border:1px solid rgba(255,255,255,0.2);font-family:"Outfit",sans-serif;letter-spacing:0.08em;text-transform:uppercase}
+.sc-page-btn:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:768px){
+  .servicii-wrap{padding:5rem 1.25rem 3rem}
+  .services-tabs{flex-wrap:wrap;border-bottom:none;gap:0.4rem;justify-content:center;background:transparent}
+  .service-tab{border:1px solid var(--border);min-width:calc(33% - 0.5rem);padding:1rem 0.5rem;flex:0 0 calc(33% - 0.5rem)}
+  .service-content.active{grid-template-columns:1fr;gap:2rem}
+  .service-content{padding:1.5rem 1rem}
+}
+
+@media(max-width:768px){
+  .servicii-wrap{padding:5rem 1.25rem 3rem!important}
+  .section-title{font-size:2rem!important}
+  .services-tabs{flex-wrap:wrap!important;border-bottom:none!important;gap:0.4rem!important;background:transparent!important}
+  .service-tab{flex:0 0 calc(33.33% - 0.3rem)!important;min-width:0!important;border:1px solid var(--border)!important;padding:1rem 0.5rem!important;margin-bottom:0!important}
+  .service-tab.active{border-color:var(--accent)!important}
+  .tab-icon{width:40px!important;height:40px!important}
+  .tab-icon svg{width:22px!important;height:22px!important}
+  .tab-label{font-size:0.55rem!important}
+  .auto-indicator{margin-top:1rem!important}
+  .service-content.active{grid-template-columns:1fr!important;gap:1.5rem!important}
+  .service-content{padding:1.5rem 1rem!important}
+  .sc-left h3{font-size:1.5rem!important}
+  .sc-left p{font-size:0.875rem!important}
+  .sc-page-btn{width:100%;text-align:center;display:block;box-sizing:border-box}
+  .auto-hint{font-size:0.6rem!important}
+}
+
+/* ══ MOBILE GLOBAL ══ */
+@media(max-width:768px){
+  body{font-size:15px}
+  nav{padding:0.9rem 1.25rem}
+  .nav-links{display:none}
+  .nav-logo{font-size:1.1rem}
+  .nav-cta{display:none}
+  .nav-hamburger{display:flex!important}
+  footer{padding:1.25rem 1rem;text-align:center}
+}
+
+@media(max-width:768px){
+  .nav-logo::before{content:"← ";font-family:"Outfit",sans-serif;font-size:0.75rem;font-style:normal;font-weight:400;opacity:0.5;letter-spacing:0.05em}
+  .nav-logo{font-size:1rem;opacity:0.9}
+}
+
+/* NAV MOBILE */
+.nav-right{display:flex;align-items:center;gap:1rem}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.hamburger span{width:22px;height:1.5px;background:var(--text);display:block;transition:all 0.3s}
+#mob-menu{display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#000;z-index:500;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mob-close{position:absolute;top:1.25rem;right:1.5rem;cursor:pointer;color:var(--text);font-size:2rem;line-height:1}
+#mob-menu a{font-family:"Cormorant Garamond",serif;font-size:2.2rem;font-weight:600;color:var(--text);text-decoration:none;font-style:italic}
+.mob-cta{font-family:"Outfit",sans-serif!important;font-style:normal!important;font-size:0.85rem!important;background:var(--text)!important;color:#000!important;padding:0.875rem 2.5rem!important;margin-top:0.5rem}
+@media(max-width:768px){
+  .nav-links{display:none!important}
+  .nav-cta{display:none!important}
+  .hamburger{display:flex!important}
+}
+@media(min-width:769px){
+  .hamburger{display:none!important}
+  #mob-menu{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars-bg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas>
+<script>
+(function(){
+const c=document.getElementById("stars-bg");
+const x=c.getContext("2d");
+let W,H,st=[],ss=[];
+function rsz(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+rsz();window.addEventListener("resize",rsz);
+for(let i=0;i<280;i++)st.push({x:Math.random(),y:Math.random(),r:Math.random()*1+0.1,a:Math.random()*0.7+0.1,tw:Math.random()*Math.PI*2,sp:Math.random()*0.003+0.001});
+class S{constructor(){this.reset()}reset(){this.x=Math.random()*W*0.7;this.y=Math.random()*H*0.5;this.spd=Math.random()*8+4;this.ang=Math.PI/4+(Math.random()-0.5)*0.3;this.vx=Math.cos(this.ang)*this.spd;this.vy=Math.sin(this.ang)*this.spd;this.life=0;this.max=Math.random()*40+30;this.w=Math.random()*1.2+0.5;this.col=["rgba(184,188,200,","rgba(255,255,255,","rgba(212,216,228,"][Math.floor(Math.random()*3)];this.tr=[]}upd(){this.tr.push({x:this.x,y:this.y});if(this.tr.length>25)this.tr.shift();this.x+=this.vx;this.y+=this.vy;this.life++}drw(){if(this.tr.length<2)return;const p=this.life/this.max;const a=p<0.25?p/0.25:p>0.75?(1-p)/0.25:1;x.save();for(let i=1;i<this.tr.length;i++){const t=i/this.tr.length;x.beginPath();x.moveTo(this.tr[i-1].x,this.tr[i-1].y);x.lineTo(this.tr[i].x,this.tr[i].y);x.strokeStyle=this.col+(t*a*0.85)+")";x.lineWidth=this.w*t;x.stroke()}x.restore()}dead(){return this.life>=this.max||this.x>W+50||this.y>H+50}}
+let nt=0;
+[600,1300,2100,2900].forEach(d=>setTimeout(()=>ss.push(new S()),d));
+function anim(t){requestAnimationFrame(anim);x.clearRect(0,0,W,H);x.fillStyle="#000";x.fillRect(0,0,W,H);st.forEach(s=>{s.tw+=s.sp*2;const tw=Math.sin(s.tw)*0.3+0.7;x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);x.fillStyle="rgba(255,255,255,"+(s.a*tw)+")";x.fill()});if(t>nt){ss.push(new S());if(Math.random()>0.5)ss.push(new S());nt=t+Math.random()*1000+500}ss=ss.filter(s=>{s.upd();s.drw();return!s.dead()})}
+requestAnimationFrame(anim);
+})();
+</script>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo" title="Înapoi la pagina principală">Edgar Nicov</a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="despre.html">Despre</a></li><li><a href="servicii.html"class="active">Servicii</a></li><li><a href="portofoliu.html">Portofoliu</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <div class="nav-right">
+    <a href="mailto:nicovedgar@gmail.com?subject=Colaborare%20—%20Proiect%20nou" class="nav-cta">Hai să vorbim</a>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div id="mob-menu">
+  <div class="mob-close" onclick="toggleMenu()">✕</div>
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="despre.html" onclick="toggleMenu()">Despre</a>
+  <a href="servicii.html" onclick="toggleMenu()">Servicii</a>
+  <a href="portofoliu.html" onclick="toggleMenu()">Portofoliu</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="mailto:nicovedgar@gmail.com?subject=Colaborare" class="mob-cta">Hai să vorbim</a>
+</div>
+
+<div class="servicii-wrap">
+  <div class="section-header">
+    <span class="section-tag-c">Ce fac</span>
+    <h2 class="section-title">Nu strategii. <em>Execuție.</em></h2>
+    <p class="section-sub" style="margin:0 auto 1.5rem">Selectează un serviciu pentru a vedea detaliile.</p>
+    <p class="auto-hint">↓ Serviciile se schimbă automat — sau apasă pe iconițe</p>
+  </div>
+  <div class="services-tabs" id="tabs">
+    <div class="service-tab active" onclick="selectService(0)">
+      <div class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 2"/></svg></div>
+      <div class="tab-label">SEO Tehnic</div>
+    </div>
+    <div class="service-tab" onclick="selectService(1)">
+      <div class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8M12 17v4M7 8h10M7 12h5"/></svg></div>
+      <div class="tab-label">Token Optim.</div>
+    </div>
+    <div class="service-tab" onclick="selectService(2)">
+      <div class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <div class="tab-label">Automatizări</div>
+    </div>
+    <div class="service-tab" onclick="selectService(3)">
+      <div class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z"/></svg></div>
+      <div class="tab-label">Monetizare</div>
+    </div>
+    <div class="service-tab" onclick="selectService(4)">
+      <div class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="tab-label">Parteneriate</div>
+    </div>
+    <div class="service-tab" onclick="selectService(5)">
+      <div class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+      <div class="tab-label">Exit & M&A</div>
+    </div>
+  </div>
+  <div class="auto-indicator" id="dots">
+    <div class="auto-dot active" onclick="selectService(0)"></div>
+    <div class="auto-dot" onclick="selectService(1)"></div>
+    <div class="auto-dot" onclick="selectService(2)"></div>
+    <div class="auto-dot" onclick="selectService(3)"></div>
+    <div class="auto-dot" onclick="selectService(4)"></div>
+    <div class="auto-dot" onclick="selectService(5)"></div>
+  </div>
+
+  <div id="sc-0" class="service-content active"><div class="sc-left"><h3>SEO Tehnic & Arhitectură Web</h3><p>Nu doar strategii, ci intervenții directe: audituri de performanță, depanare cod (HTML/JS), rezolvarea problemelor de hosting și optimizarea server-side pentru viteză maximă și indexare corectă. Implementare avansată de date structurate și optimizarea infrastructurii pentru o vizibilitate organică de necontestat.</p><a href="seo-tehnic.html" class="sc-page-btn">Află mai mult →</a></div><div class="sc-right"><div class="sc-right-title">Arii de focus</div><ul class="focus-list"><li>Audit tehnic complet</li><li>Core Web Vitals & PageSpeed</li><li>Schema Markup avansat</li><li>Optimizare server-side & hosting</li><li>Depanare HTML/JS/CSS</li><li>Indexare & crawlability</li></ul></div></div>
+  <div id="sc-1" class="service-content"><div class="sc-left"><h3>Token Optimization pentru LLM-uri</h3><p>Expert în maximizarea eficienței interacțiunilor cu LLM-uri (Claude, ChatGPT, Gemini). Strategii de reducere a costurilor și creștere a calității output-ului prin structurarea precisă a datelor pentru crawlerele AI (AEO/GEO).</p><a href="token-optimization.html" class="sc-page-btn">Află mai mult →</a></div><div class="sc-right"><div class="sc-right-title">Arii de focus</div><ul class="focus-list"><li>Prompt engineering avansat</li><li>Reducere costuri API</li><li>AEO / GEO structuring</li><li>Claude, ChatGPT, Gemini</li><li>Optimizare calitate output</li><li>AI crawler readiness</li></ul></div></div>
+  <div id="sc-2" class="service-content"><div class="sc-left"><h3>Automatizări Data-Driven & BI</h3><p>Construcția de pipeline-uri automate (Python, n8n, Docker) care înlocuiesc munca manuală. Dashboard-uri de BI personalizate (Looker Studio) și automatizări prin API-uri Google pentru raportare în timp real.</p><a href="automatizari.html" class="sc-page-btn">Află mai mult →</a></div><div class="sc-right"><div class="sc-right-title">Arii de focus</div><ul class="focus-list"><li>Python & n8n pipelines</li><li>Docker & deployment</li><li>Looker Studio dashboards</li><li>Google APIs integration</li><li>Raportare timp real</li><li>Eliminare procese manuale</li></ul></div></div>
+  <div id="sc-3" class="service-content"><div class="sc-left"><h3>Strategii de Monetizare & CMO Advisory</h3><p>Maximizarea ROI-ului pentru site-uri de content și publishing prin strategii de conținut semantic și optimizarea funnel-ului de conversie. Management de echipe multidisciplinare (SEO, Content, Sales).</p><a href="monetizare.html" class="sc-page-btn">Află mai mult →</a></div><div class="sc-right"><div class="sc-right-title">Arii de focus</div><ul class="focus-list"><li>Content semantic strategy</li><li>Funnel & conversie CRO</li><li>Publishing monetization</li><li>Management echipe SEO/Sales</li><li>ROI maximization</li><li>CMO advisory on-demand</li></ul></div></div>
+  <div id="sc-4" class="service-content"><div class="sc-left"><h3>Parteneriate B2B & Negociere de Elită</h3><p>Acces la o rețea globală de decidenți în publishing și software. Peste 100 de tranzacții încheiate cu branduri de top (Adobe, Opera, Zoho, Norton) pentru fluxuri de revenue constante.</p><a href="parteneriate.html" class="sc-page-btn">Află mai mult →</a></div><div class="sc-right"><div class="sc-right-title">Arii de focus</div><ul class="focus-list"><li>Deal structuring & negociere</li><li>Rețea globală decidenți</li><li>Adobe, Opera, Zoho, Norton</li><li>Revenue streams constante</li><li>Publishing partnerships</li><li>Software & SaaS deals</li></ul></div></div>
+  <div id="sc-5" class="service-content"><div class="sc-left"><h3>Strategie de Exit & Pregătire M&A</h3><p>Pregătirea procedurală a companiilor pentru vânzare: audit tehnic, documentație SOP, optimizare fiscală și a cash-flow-ului. Disponibil on-site în București și Otopeni pentru proiecte M&A.</p><a href="exit-mna.html" class="sc-page-btn">Află mai mult →</a></div><div class="sc-right"><div class="sc-right-title">Arii de focus</div><ul class="focus-list"><li>Audit tehnic pre-exit</li><li>Documentație SOP completă</li><li>Optimizare cash-flow</li><li>Due diligence pregătire</li><li>Valuation optimization</li><li>Consultanță on-site M&A</li></ul></div></div>
+</div>
+<script>
+let current=0;let autoTimer;let paused=false;
+function selectService(i){
+  current=i;
+  document.querySelectorAll(".service-tab").forEach((t,j)=>t.classList.toggle("active",i===j));
+  document.querySelectorAll(".service-content").forEach((c,j)=>c.classList.toggle("active",i===j));
+  document.querySelectorAll(".auto-dot").forEach((d,j)=>d.classList.toggle("active",i===j));
+  clearTimeout(autoTimer);
+  if(!paused) autoTimer=setTimeout(()=>selectService((current+1)%6),4000);
+}
+function startAuto(){autoTimer=setTimeout(()=>{selectService((current+1)%6);},4000)}
+document.querySelectorAll(".service-tab").forEach(t=>t.addEventListener("click",()=>{paused=true;clearTimeout(autoTimer)}));
+startAuto();
+</script>
+
+<footer>
+  <div class="footer-credit">Designed & built by
+    <a href="https://www.instagram.com/velichi.luca" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @velichi.luca
+    </a>
+  </div>
+</footer>
+
+
+<script>
+// Show hamburger only on mobile
+function checkMobile(){
+  const h=document.getElementById('hamburger');
+  if(h) h.style.display=window.innerWidth<=768?'flex':'none';
+}
+checkMobile();
+window.addEventListener('resize',checkMobile);
+
+function toggleMenu(){
+  const m=document.getElementById('mobile-menu');
+  const open=m.style.display==='flex';
+  m.style.display=open?'none':'flex';
+  document.body.style.overflow=open?'':'hidden';
+}
+</script>
+<script>
+function toggleMenu(){
+  const m=document.getElementById('mob-menu');
+  const open=m.style.display==='flex';
+  m.style.display=open?'none':'flex';
+  document.body.style.overflow=open?'':'hidden';
+}
+</script>
+</body>
+</html>
